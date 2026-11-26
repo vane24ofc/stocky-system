@@ -10,7 +10,6 @@ import {
   SlidersHorizontal,
   Sun,
   Timer,
-  Type,
   X,
   ZapOff,
 } from 'lucide-react';
@@ -125,12 +124,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     const isCollapsedDesktop = sidebarCollapsed && !isMobile;
     return (
       <nav
-        className={`flex-1 min-h-0 px-2 ${
+        className={`flex-1 min-h-0 px-2.5 ${
           isCollapsedDesktop
-            ? 'py-1.5 flex flex-col items-center gap-1 overflow-visible'
+            ? 'py-2 flex flex-col items-center gap-1 overflow-visible'
             : isMobile
-            ? 'py-1.5 space-y-0.5 overflow-y-auto'
-            : 'py-1 space-y-0.5 overflow-visible'
+            ? 'py-2 space-y-1 overflow-y-auto'
+            : 'py-2 space-y-1 overflow-visible'
         }`}
         aria-label="Menú principal"
       >
@@ -146,10 +145,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 if (isMobile) setMobileDrawerOpen(false);
               }}
               aria-label={item.label}
-              className={`group relative flex items-center rounded-xl text-xs font-semibold cursor-pointer transition-colors duration-200 whitespace-nowrap shrink-0 ${
+              className={`group relative flex items-center rounded-xl text-[15px] leading-snug font-semibold cursor-pointer transition-colors duration-200 whitespace-nowrap shrink-0 ${
                 isCollapsedDesktop
-                  ? 'w-full h-10 justify-center p-0'
-                  : 'w-full justify-between gap-2.5 px-2.5 py-[4px]'
+                  ? 'w-full h-11 justify-center p-0'
+                  : 'w-full justify-between gap-2.5 px-2.5 py-1'
               } ${
                 active
                   ? 'bg-violet-600 text-white shadow-xs'
@@ -158,19 +157,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             >
               <div
                 className={`flex items-center min-w-0 ${
-                  isCollapsedDesktop ? 'justify-center' : 'gap-2.5'
+                  isCollapsedDesktop ? 'justify-center' : 'gap-3'
                 }`}
               >
                 <div
-                  className={`relative rounded-lg flex items-center justify-center shrink-0 transition-colors duration-200 ${
-                    isCollapsedDesktop ? 'h-8 w-8' : 'h-7 w-7'
-                  } ${
+                  className={`relative h-10 w-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-200 ${
                     active
                       ? 'bg-white/95'
                       : 'bg-neutral-100 dark:bg-neutral-800'
                   }`}
                 >
-                  <Icon className={isCollapsedDesktop ? 'h-[22px] w-[22px]' : 'h-[19px] w-[19px]'} />
+                  <Icon className="h-6 w-6" />
                   {isCollapsedDesktop && item.id === 'alerts' && alertCount > 0 && (
                     <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white dark:ring-neutral-900" />
                   )}
@@ -180,7 +177,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
               {!isCollapsedDesktop && item.id === 'alerts' && alertCount > 0 && (
                 <span
-                  className={`text-[11px] font-mono tabular-nums font-bold px-1.5 py-0.5 rounded ${
+                  className={`text-xs font-mono tabular-nums font-bold px-2 py-0.5 rounded-md ${
                     active
                       ? 'bg-white/20 text-white'
                       : 'bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300'
@@ -208,24 +205,24 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {/* Desktop Persistent Sticky Full-Height Sidebar */}
       <aside
         className={`hidden md:flex flex-col shrink-0 sticky top-0 z-40 h-screen overflow-visible border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 transition-[width,background-color,border-color] duration-300 ease-in-out ${
-          sidebarCollapsed ? 'w-[80px]' : 'w-64'
+          sidebarCollapsed ? 'w-[88px]' : 'w-[17.5rem]'
         }`}
       >
         <div
           className={`shrink-0 border-b border-neutral-200 dark:border-neutral-800 flex overflow-visible transition-colors duration-300 ease-in-out ${
             sidebarCollapsed
-              ? 'flex-col items-center justify-center gap-1.5 py-2.5 px-2'
-              : 'h-16 flex-row items-center justify-between px-3 gap-2'
+              ? 'flex-col items-center justify-center gap-2 py-2.5 px-2.5'
+              : 'flex-row items-center justify-between px-3.5 py-2.5 gap-2'
           }`}
         >
-          <BrandLogo compact={sidebarCollapsed} />
+          <BrandLogo compact={sidebarCollapsed} size="sidebar" />
           <button
             type="button"
             onClick={() => setSidebarCollapsed((c) => !c)}
             className={`group relative inline-flex items-center justify-center shrink-0 rounded-lg border cursor-pointer transition-colors duration-150 ${
               sidebarCollapsed
                 ? 'h-7 w-full border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-300 hover:bg-violet-50 dark:hover:bg-violet-950/50 hover:border-violet-400 hover:text-violet-600 dark:hover:text-violet-300 active:bg-violet-100'
-                : 'h-7 w-7 border-transparent text-neutral-500 hover:bg-violet-50 dark:hover:bg-violet-950/40 hover:border-violet-200 dark:hover:border-violet-800 hover:text-violet-600 active:bg-violet-100 dark:active:bg-violet-900/50'
+                : 'h-8 w-8 border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-800/50 text-neutral-600 dark:text-neutral-300 hover:bg-violet-50 dark:hover:bg-violet-950/40 hover:border-violet-300 dark:hover:border-violet-700 hover:text-violet-600 active:bg-violet-100 dark:active:bg-violet-900/50'
             }`}
             aria-label={sidebarCollapsed ? 'Expandir menú lateral' : 'Colapsar menú lateral'}
           >
@@ -242,7 +239,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         <div
           className={`shrink-0 mt-auto border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-visible transition-colors duration-300 ease-in-out ${
-            sidebarCollapsed ? 'px-2 py-2.5 flex flex-col items-center gap-2' : 'p-2.5 space-y-2'
+            sidebarCollapsed ? 'px-2.5 py-2.5 flex flex-col items-center gap-2' : 'px-3 py-2.5 space-y-2'
           }`}
         >
           <div
@@ -256,15 +253,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               sidebarCollapsed ? 'w-full justify-center py-0.5' : 'px-1'
             }`}
           >
-            <div className="h-8 w-8 rounded-lg bg-violet-100 dark:bg-violet-950/80 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 font-display text-xs font-bold flex items-center justify-center shrink-0 transition-colors duration-300 ease-in-out">
+            <div className="h-9 w-9 rounded-xl bg-violet-100 dark:bg-violet-950/80 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 font-display text-xs font-bold flex items-center justify-center shrink-0 transition-colors duration-300 ease-in-out">
               {userInitials || 'ST'}
             </div>
             {!sidebarCollapsed && (
               <div className="min-w-0">
-                <p className="text-xs font-bold text-neutral-900 dark:text-white truncate">
+                <p className="text-[13px] font-bold text-neutral-900 dark:text-white truncate">
                   {currentUser.name}
                 </p>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
                   {ROLE_TEXT[currentUser.role]} · {store.businessMode === 'small' ? 'Unificado' : 'Multirol'}
                 </p>
               </div>
@@ -277,8 +274,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             type="button"
             onClick={() => logout()}
             aria-label="Cerrar Sesión"
-            className={`group relative flex items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-950/60 text-xs font-semibold text-neutral-700 dark:text-neutral-200 cursor-pointer transition-all duration-200 hover:bg-violet-600 hover:border-violet-600 hover:text-white dark:hover:bg-violet-600 dark:hover:border-violet-500 dark:hover:text-white active:bg-violet-800 active:border-violet-800 active:scale-[0.98] whitespace-nowrap ${
-              sidebarCollapsed ? 'w-full h-9 p-0' : 'w-full gap-2 px-3 py-1.5'
+            className={`group relative flex items-center justify-center rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-950/60 text-[13px] font-semibold text-neutral-700 dark:text-neutral-200 cursor-pointer transition-all duration-200 hover:bg-violet-600 hover:border-violet-600 hover:text-white dark:hover:bg-violet-600 dark:hover:border-violet-500 dark:hover:text-white active:bg-violet-800 active:border-violet-800 active:scale-[0.98] whitespace-nowrap ${
+              sidebarCollapsed ? 'w-full h-10 p-0' : 'w-full gap-2 px-3 py-2'
             }`}
           >
             <LogOut className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400 group-hover:text-white transition-colors duration-200" />
@@ -292,9 +289,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {mobileDrawerOpen && (
         <div className="fixed inset-0 z-40 flex md:hidden" role="dialog" aria-modal="true">
           <div className="fixed inset-0 bg-black/60" onClick={() => setMobileDrawerOpen(false)} />
-          <aside className="relative z-10 w-72 max-w-[85vw] bg-white dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 flex flex-col h-full overflow-hidden transition-colors duration-300 ease-in-out">
-            <div className="h-14 shrink-0 px-4 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-              <BrandLogo />
+          <aside className="relative z-10 w-80 max-w-[85vw] bg-white dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 flex flex-col h-full overflow-hidden transition-colors duration-300 ease-in-out">
+            <div className="shrink-0 px-4 py-2.5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+              <BrandLogo size="sidebar" />
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
@@ -307,7 +304,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             {renderNavLinks(true)}
             <div className="shrink-0 mt-auto p-4 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 space-y-2.5 transition-colors duration-300 ease-in-out">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg bg-violet-100 dark:bg-violet-950/80 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 font-display text-xs font-bold flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-xl bg-violet-100 dark:bg-violet-950/80 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 font-display text-xs font-bold flex items-center justify-center shrink-0">
                   {userInitials || 'ST'}
                 </div>
                 <div className="min-w-0">
@@ -320,7 +317,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <button
                 type="button"
                 onClick={() => logout()}
-                className="w-full flex items-center justify-center gap-2 rounded-lg border border-violet-600 bg-violet-600 hover:bg-violet-700 hover:border-violet-700 active:bg-violet-800 active:scale-[0.98] text-white px-3 py-2 text-xs font-semibold cursor-pointer transition-all duration-200"
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-violet-600 bg-violet-600 hover:bg-violet-700 hover:border-violet-700 active:bg-violet-800 active:scale-[0.98] text-white px-3 py-2 text-xs font-semibold cursor-pointer transition-all duration-200"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Cerrar Sesión</span>
@@ -333,7 +330,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Compact Top Bar */}
-        <header className="sticky top-0 z-30 h-14 border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 backdrop-blur px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-300 ease-in-out">
+        <header className="sticky top-0 z-30 h-14 border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 backdrop-blur px-4 sm:px-5 lg:px-7 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-300 ease-in-out">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
@@ -442,36 +439,6 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
                   <button
                     type="button"
-                    aria-pressed={store.accessibility.fontSize === 'large'}
-                    onClick={() =>
-                      updateAccessibility({
-                        fontSize:
-                          store.accessibility.fontSize === 'large' ? 'standard' : 'large',
-                      })
-                    }
-                    className={`w-full flex items-center justify-between rounded-lg border px-3 py-2 text-xs font-medium cursor-pointer transition-colors ${
-                      store.accessibility.fontSize === 'large'
-                        ? 'border-violet-600 bg-violet-100/80 dark:bg-violet-950/60 text-violet-900 dark:text-violet-100'
-                        : 'border-neutral-200 dark:border-neutral-800 hover:border-violet-400'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <Type className="h-4 w-4 text-violet-600 dark:text-violet-400" />
-                      <span>Tipografía</span>
-                    </span>
-                    <span
-                      className={`font-bold px-2 py-0.5 rounded text-[11px] ${
-                        store.accessibility.fontSize === 'large'
-                          ? 'bg-violet-600 text-white'
-                          : 'text-neutral-600 dark:text-neutral-300'
-                      }`}
-                    >
-                      {store.accessibility.fontSize === 'large' ? 'Ampliada' : 'Estándar'}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
                     aria-pressed={store.accessibility.reduceMotion}
                     onClick={() =>
                       updateAccessibility({
@@ -516,7 +483,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
         </header>
 
-        <main className="flex-1 p-3 sm:p-4 lg:py-3.5 lg:px-5 max-w-[1440px] w-full mx-auto">{children}</main>
+        <main className="flex-1 w-full max-w-none pt-3.5 sm:pt-4 pb-6 lg:pb-8 px-4 sm:px-5 lg:px-7">
+          {children}
+        </main>
       </div>
 
       {/* Inactivity Warning Modal */}

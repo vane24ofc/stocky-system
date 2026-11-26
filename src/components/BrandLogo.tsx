@@ -16,7 +16,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   if (compact) {
     return (
       <div
-        className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-violet-200 dark:border-violet-800 p-0.5 shrink-0 select-none shadow-xs"
+        className={`flex ${
+          size === 'sidebar' ? 'h-14 w-14' : 'h-11 w-11'
+        } items-center justify-center rounded-xl bg-white border border-violet-200 dark:border-violet-800 p-0.5 shrink-0 select-none shadow-xs`}
         title="Stocky Software"
       >
         <img
@@ -36,7 +38,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             ? 'bg-white/95 px-2.5 py-1 shadow-xs'
             : size === 'topbar'
             ? 'dark:bg-white/95 dark:px-1.5 sm:dark:px-2.5 dark:py-0.5'
-            : 'dark:bg-white/95 dark:px-2.5 dark:py-0.5'
+            : 'dark:bg-white/95 dark:px-2.5 dark:py-1'
         }`}
       >
         <img
@@ -44,8 +46,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           alt="Stocky Software"
           className={
             size === 'topbar'
-              ? 'h-9 sm:h-12 w-auto object-contain'
-              : 'h-12 sm:h-[54px] w-auto object-contain'
+              ? 'h-9 sm:h-12 lg:h-[54px] w-auto object-contain'
+              : 'h-[76px] sm:h-[82px] w-auto object-contain'
           }
         />
       </div>

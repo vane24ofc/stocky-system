@@ -175,37 +175,37 @@ export const ReportsView: React.FC = () => {
 
       {/* KPI Row */}
       {loadingSkeleton ? (
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5 lg:gap-4">
           {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
-              className="h-20 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-200/60 dark:bg-neutral-800/60"
+              className="h-24 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-200/60 dark:bg-neutral-800/60"
             />
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3.5">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5 lg:gap-4">
+          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
             <p className="text-xs text-neutral-500">Facturación Total</p>
-            <p className="mt-1 font-display text-xl font-bold tabular-nums text-violet-700 dark:text-violet-300">
+            <p className="mt-1.5 font-display text-xl font-bold tabular-nums text-violet-700 dark:text-violet-300">
               {formatCOP(metrics.totalSales)}
             </p>
           </div>
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3.5">
+          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
             <p className="text-xs text-neutral-500">Costo Inventario</p>
-            <p className="mt-1 font-display text-xl font-bold tabular-nums">
+            <p className="mt-1.5 font-display text-xl font-bold tabular-nums">
               {formatCOP(metrics.costValuation)}
             </p>
           </div>
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3.5">
+          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
             <p className="text-xs text-neutral-500">Valor Comercial</p>
-            <p className="mt-1 font-display text-xl font-bold tabular-nums">
+            <p className="mt-1.5 font-display text-xl font-bold tabular-nums">
               {formatCOP(metrics.retailValuation)}
             </p>
           </div>
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3.5">
+          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
             <p className="text-xs text-neutral-500">Utilidad Potencial</p>
-            <p className="mt-1 font-display text-xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+            <p className="mt-1.5 font-display text-xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
               {formatCOP(metrics.expectedProfit)}
             </p>
           </div>
@@ -244,21 +244,21 @@ export const ReportsView: React.FC = () => {
       </div>
 
       {tab === 'analytics' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-6 min-w-0 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-6 min-w-0 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 lg:p-5 flex flex-col justify-between">
             <SalesBarChart sales={store.sales} />
           </div>
-          <div className="lg:col-span-6 min-w-0 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
+          <div className="lg:col-span-6 min-w-0 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 lg:p-5 flex flex-col justify-between">
             <InventoryDistributionChart products={store.products} />
           </div>
         </div>
       ) : tab === 'rotation' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-6 min-w-0 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-6 min-w-0 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 lg:p-5">
             <RotationAndStockChart products={store.products} kardex={store.kardex} />
           </div>
-          <div className="lg:col-span-6 min-w-0 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 space-y-4">
-            <div className="space-y-2">
+          <div className="lg:col-span-6 min-w-0 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 lg:p-5 space-y-4">
+            <div className="space-y-2.5">
               <p className="text-xs font-bold">Ingresos por método de pago</p>
               {[
                 { label: 'Efectivo', value: metrics.byMethod.efectivo, color: '#7C3AED' },
@@ -268,14 +268,14 @@ export const ReportsView: React.FC = () => {
                 const pct =
                   metrics.totalSales > 0 ? Math.round((row.value / metrics.totalSales) * 100) : 0;
                 return (
-                  <div key={row.label} className="space-y-1">
+                  <div key={row.label} className="space-y-1.5">
                     <div className="flex justify-between text-xs">
                       <span>{row.label}</span>
                       <span className="font-mono font-bold tabular-nums">
                         {formatCOP(row.value)} ({pct}%)
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+                    <div className="h-3.5 rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
                       <div
                         className="h-full rounded-full"
                         style={{ width: `${pct}%`, backgroundColor: row.color }}
@@ -302,7 +302,7 @@ export const ReportsView: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-3.5">
           <div className="relative max-w-md">
             <Search className="h-4 w-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -313,7 +313,7 @@ export const ReportsView: React.FC = () => {
                 setPage(1);
               }}
               placeholder="Buscar factura, cliente o cajero..."
-              className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-1.5 text-sm"
+              className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-2 text-sm"
             />
           </div>
 
@@ -321,13 +321,13 @@ export const ReportsView: React.FC = () => {
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className={TABLE_HEAD_ROW_CLASS}>
-                  <th className="py-2 px-3">Factura</th>
-                  <th className="py-2 px-3">Fecha</th>
-                  <th className="py-2 px-3">Cliente</th>
-                  <th className="py-2 px-3">Cajero</th>
-                  <th className="py-2 px-3">Pago</th>
-                  <th className="py-2 px-3 text-right">Total</th>
-                  <th className="py-2 px-3 text-right">Comprobante</th>
+                  <th className="py-2.5 px-3">Factura</th>
+                  <th className="py-2.5 px-3">Fecha</th>
+                  <th className="py-2.5 px-3">Cliente</th>
+                  <th className="py-2.5 px-3">Cajero</th>
+                  <th className="py-2.5 px-3">Pago</th>
+                  <th className="py-2.5 px-3 text-right">Total</th>
+                  <th className="py-2.5 px-3 text-right">Comprobante</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800">
@@ -337,22 +337,22 @@ export const ReportsView: React.FC = () => {
                     onClick={() => setDetailSale(s)}
                     className={`${TABLE_BODY_ROW_CLASS} cursor-pointer`}
                   >
-                    <td className="py-2 px-3 font-mono font-bold text-violet-700 dark:text-violet-300">
+                    <td className="py-2.5 px-3 font-mono font-bold text-violet-700 dark:text-violet-300">
                       {s.invoiceNumber}
                     </td>
-                    <td className="py-2 px-3 font-mono tabular-nums">{formatDateTime(s.date)}</td>
-                    <td className="py-2 px-3 font-medium">{s.clientName}</td>
-                    <td className="py-2 px-3">{s.sellerName}</td>
-                    <td className="py-2 px-3">
+                    <td className="py-2.5 px-3 font-mono tabular-nums">{formatDateTime(s.date)}</td>
+                    <td className="py-2.5 px-3 font-medium">{s.clientName}</td>
+                    <td className="py-2.5 px-3">{s.sellerName}</td>
+                    <td className="py-2.5 px-3">
                       <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-300 px-2 py-0.5 text-[10px] font-bold capitalize">
                         {s.paymentMethod}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-right font-mono font-bold tabular-nums">
+                    <td className="py-2.5 px-3 text-right font-mono font-bold tabular-nums">
                       {formatCOP(s.total)}
                     </td>
                     <td
-                      className="py-2 px-3 text-right whitespace-nowrap"
+                      className="py-2.5 px-3 text-right whitespace-nowrap"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="inline-flex items-center gap-1">
@@ -384,12 +384,12 @@ export const ReportsView: React.FC = () => {
           </div>
 
           {/* Tablet & Mobile Invoice Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
             {pagedSales.map((s) => (
               <div
                 key={s.id}
                 onClick={() => setDetailSale(s)}
-                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3 space-y-2 cursor-pointer transition-colors"
+                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3.5 space-y-2.5 cursor-pointer transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold text-violet-700 dark:text-violet-300">

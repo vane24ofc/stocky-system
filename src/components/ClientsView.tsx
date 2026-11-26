@@ -100,13 +100,13 @@ export const ClientsView: React.FC = () => {
               setPage(1);
             }}
             placeholder="Buscar cliente por nombre, cédula/NIT o teléfono..."
-            className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-1.5 text-sm focus:border-violet-600 focus:outline-none"
+            className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-2 text-sm focus:border-violet-600 focus:outline-none"
           />
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 px-3.5 py-1.5 text-xs font-semibold text-white w-fit"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 px-3.5 py-2 text-xs font-semibold text-white w-fit"
         >
           <Plus className="h-4 w-4" />
           <span>Registrar Cliente</span>
@@ -126,17 +126,17 @@ export const ClientsView: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-3.5">
           <div className={`hidden lg:block ${TABLE_CONTAINER_CLASS}`}>
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className={TABLE_HEAD_ROW_CLASS}>
-                  <th className="py-2 px-3">Documento / NIT</th>
-                  <th className="py-2 px-3">Cliente</th>
-                  <th className="py-2 px-3">Contacto</th>
-                  <th className="py-2 px-3 text-right">Compras</th>
-                  <th className="py-2 px-3 text-right">Total Facturado</th>
-                  <th className="py-2 px-3 text-right">Acciones</th>
+                  <th className="py-2.5 px-3">Documento / NIT</th>
+                  <th className="py-2.5 px-3">Cliente</th>
+                  <th className="py-2.5 px-3">Contacto</th>
+                  <th className="py-2.5 px-3 text-right">Compras</th>
+                  <th className="py-2.5 px-3 text-right">Total Facturado</th>
+                  <th className="py-2.5 px-3 text-right">Acciones</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800">
@@ -146,29 +146,29 @@ export const ClientsView: React.FC = () => {
                     onClick={() => setSelectedClient(client)}
                     className={`${TABLE_BODY_ROW_CLASS} cursor-pointer`}
                   >
-                    <td className="py-2 px-3 font-mono font-bold text-violet-700 dark:text-violet-300">
+                    <td className="py-2.5 px-3 font-mono font-bold text-violet-700 dark:text-violet-300">
                       {client.documentId}
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2.5 px-3">
                       <p className="font-semibold text-neutral-950 dark:text-white">{client.name}</p>
                       <p className="text-[11px] text-neutral-500 truncate max-w-xs">
                         {client.address || 'Sin dirección'}
                       </p>
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2.5 px-3">
                       <p>{client.phone || 'N/A'}</p>
                       <p className="text-[11px] text-neutral-500">{client.email}</p>
                     </td>
-                    <td className="py-2 px-3 text-right whitespace-nowrap">
+                    <td className="py-2.5 px-3 text-right whitespace-nowrap">
                       <span className="inline-flex items-center rounded-full border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/60 px-2.5 py-0.5 font-mono text-[11px] font-bold text-violet-700 dark:text-violet-300 tabular-nums">
                         {client.totalPurchases}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-right font-mono font-bold tabular-nums">
+                    <td className="py-2.5 px-3 text-right font-mono font-bold tabular-nums">
                       {formatCOP(client.totalSpent)}
                     </td>
                     <td
-                      className="py-2 px-3 text-right whitespace-nowrap"
+                      className="py-2.5 px-3 text-right whitespace-nowrap"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="inline-flex items-center gap-1">
@@ -197,12 +197,12 @@ export const ClientsView: React.FC = () => {
           </div>
 
           {/* Tablet & Mobile Client Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
             {pagedClients.map((client) => (
               <div
                 key={client.id}
                 onClick={() => setSelectedClient(client)}
-                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3 space-y-2 cursor-pointer transition-colors"
+                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3.5 space-y-2.5 cursor-pointer transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold text-violet-700 dark:text-violet-300 truncate">

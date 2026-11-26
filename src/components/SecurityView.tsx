@@ -202,7 +202,7 @@ export const SecurityView: React.FC = () => {
 
       {/* TAB 1: USERS (10 rows/page) */}
       {tab === 'users' && (
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           <div className="relative max-w-md">
             <Search className="h-4 w-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -213,7 +213,7 @@ export const SecurityView: React.FC = () => {
                 setUserPage(1);
               }}
               placeholder="Buscar trabajador por nombre, usuario o correo..."
-              className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-1.5 text-sm"
+              className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-2 text-sm"
             />
           </div>
 
@@ -221,12 +221,12 @@ export const SecurityView: React.FC = () => {
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className={TABLE_HEAD_ROW_CLASS}>
-                  <th className="py-2 px-3">Nombre / Documento</th>
-                  <th className="py-2 px-3">Usuario / Correo</th>
-                  <th className="py-2 px-3">Rol RBAC</th>
-                  <th className="py-2 px-3">Hash SHA-256</th>
-                  <th className="py-2 px-3">Estado</th>
-                  <th className="py-2 px-3 text-right">Acciones</th>
+                  <th className="py-2.5 px-3">Nombre / Documento</th>
+                  <th className="py-2.5 px-3">Usuario / Correo</th>
+                  <th className="py-2.5 px-3">Rol RBAC</th>
+                  <th className="py-2.5 px-3">Hash SHA-256</th>
+                  <th className="py-2.5 px-3">Estado</th>
+                  <th className="py-2.5 px-3 text-right">Acciones</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800">
@@ -236,17 +236,17 @@ export const SecurityView: React.FC = () => {
                     onClick={() => setDetailUser(u)}
                     className={`${TABLE_BODY_ROW_CLASS} cursor-pointer ${!u.active ? 'opacity-60' : ''}`}
                   >
-                    <td className="py-2 px-3">
+                    <td className="py-2.5 px-3">
                       <p className="font-semibold text-neutral-950 dark:text-white">{u.name}</p>
                       <p className="font-mono text-[10px] text-neutral-500">ID {u.documentId}</p>
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2.5 px-3">
                       <p className="font-mono font-bold text-violet-700 dark:text-violet-300">
                         {u.username}
                       </p>
                       <p className="text-[10px] text-neutral-500">{u.email}</p>
                     </td>
-                    <td className="py-2 px-3" onClick={(e) => e.stopPropagation()}>
+                    <td className="py-2.5 px-3" onClick={(e) => e.stopPropagation()}>
                       <select
                         value={u.role}
                         onChange={(e) => updateUserRole(u.id, e.target.value as UserRole)}
@@ -259,14 +259,14 @@ export const SecurityView: React.FC = () => {
                         ))}
                       </select>
                     </td>
-                    <td className="py-2 px-3 font-mono text-[10px] text-neutral-500">
+                    <td className="py-2.5 px-3 font-mono text-[10px] text-neutral-500">
                       {u.passwordHash.slice(0, 18)}...
                     </td>
-                    <td className="py-2 px-3 whitespace-nowrap">
+                    <td className="py-2.5 px-3 whitespace-nowrap">
                       <StatusPill active={u.active} />
                     </td>
                     <td
-                      className="py-2 px-3 text-right whitespace-nowrap"
+                      className="py-2.5 px-3 text-right whitespace-nowrap"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="inline-flex items-center gap-1.5">
@@ -299,12 +299,12 @@ export const SecurityView: React.FC = () => {
           </div>
 
           {/* Tablet & Mobile User Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
             {pagedUsers.map((u) => (
               <div
                 key={u.id}
                 onClick={() => setDetailUser(u)}
-                className={`rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3 space-y-2 cursor-pointer transition-colors ${
+                className={`rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3.5 space-y-2.5 cursor-pointer transition-colors ${
                   !u.active ? 'opacity-65' : ''
                 }`}
               >
@@ -340,7 +340,7 @@ export const SecurityView: React.FC = () => {
 
       {/* TAB 2: AUDIT LOGS (10 rows/page) */}
       {tab === 'audit' && (
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           <div className="relative max-w-md">
             <Search className="h-4 w-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -351,7 +351,7 @@ export const SecurityView: React.FC = () => {
                 setAuditPage(1);
               }}
               placeholder="Filtrar logs por usuario, módulo o acción..."
-              className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-1.5 text-sm"
+              className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-2 text-sm"
             />
           </div>
 
@@ -359,11 +359,11 @@ export const SecurityView: React.FC = () => {
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className={TABLE_HEAD_ROW_CLASS}>
-                  <th className="py-2 px-3">Fecha / Hora</th>
-                  <th className="py-2 px-3">Acción</th>
-                  <th className="py-2 px-3">Módulo</th>
-                  <th className="py-2 px-3">Responsable</th>
-                  <th className="py-2 px-3">Detalle</th>
+                  <th className="py-2.5 px-3">Fecha / Hora</th>
+                  <th className="py-2.5 px-3">Acción</th>
+                  <th className="py-2.5 px-3">Módulo</th>
+                  <th className="py-2.5 px-3">Responsable</th>
+                  <th className="py-2.5 px-3">Detalle</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800">
@@ -373,10 +373,10 @@ export const SecurityView: React.FC = () => {
                     onClick={() => setDetailLog(log)}
                     className={`${TABLE_BODY_ROW_CLASS} cursor-pointer`}
                   >
-                    <td className="py-2 px-3 font-mono tabular-nums whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-mono tabular-nums whitespace-nowrap">
                       {formatDateTime(log.timestamp)}
                     </td>
-                    <td className="py-2 px-3 font-mono font-bold whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-mono font-bold whitespace-nowrap">
                       <span
                         className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${
                           log.severity === 'critical'
@@ -389,11 +389,11 @@ export const SecurityView: React.FC = () => {
                         {log.action}
                       </span>
                     </td>
-                    <td className="py-2 px-3 font-semibold text-violet-700 dark:text-violet-300">
+                    <td className="py-2.5 px-3 font-semibold text-violet-700 dark:text-violet-300">
                       {log.module}
                     </td>
-                    <td className="py-2 px-3">{log.userName}</td>
-                    <td className="py-2 px-3 text-neutral-600 dark:text-neutral-400 truncate max-w-xs">
+                    <td className="py-2.5 px-3">{log.userName}</td>
+                    <td className="py-2.5 px-3 text-neutral-600 dark:text-neutral-400 truncate max-w-xs">
                       {log.detail}
                     </td>
                   </tr>
@@ -403,12 +403,12 @@ export const SecurityView: React.FC = () => {
           </div>
 
           {/* Tablet & Mobile Audit Log Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
             {pagedLogs.map((log) => (
               <div
                 key={log.id}
                 onClick={() => setDetailLog(log)}
-                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3 space-y-2 cursor-pointer transition-colors"
+                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3.5 space-y-2.5 cursor-pointer transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
@@ -450,9 +450,9 @@ export const SecurityView: React.FC = () => {
 
       {/* TAB 3: INACTIVITY & MYSQL BACKUP */}
       {tab === 'policies' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 space-y-3">
+            <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 lg:p-5 space-y-3.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Timer className="h-4 w-4 text-violet-600" />
@@ -496,18 +496,18 @@ export const SecurityView: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 space-y-2">
+            <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 lg:p-5 space-y-2.5">
               <div className="flex items-center gap-2">
                 <Lock className="h-4 w-4 text-violet-600" />
                 <h3 className="font-display font-bold text-sm">Política de Contraseñas</h3>
               </div>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400">
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                 Toda cuenta nueva o actualización de clave exige mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial, almacenados con hash SHA-256.
               </p>
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 space-y-3">
+          <div className="lg:col-span-7 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 lg:p-5 space-y-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Database className="h-4 w-4 text-violet-600" />
@@ -522,7 +522,7 @@ export const SecurityView: React.FC = () => {
                 <span>Descargar .SQL</span>
               </button>
             </div>
-            <pre className="rounded-xl bg-neutral-950 text-neutral-200 p-3.5 text-[11px] font-mono overflow-x-auto max-h-56">
+            <pre className="rounded-xl bg-neutral-950 text-neutral-200 p-4 text-[11px] font-mono overflow-x-auto max-h-64">
               {sqlPreview}
             </pre>
           </div>

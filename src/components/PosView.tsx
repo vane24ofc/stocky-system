@@ -335,9 +335,9 @@ export const PosView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Top POS Bar */}
-      <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 space-y-2">
+      <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3.5 sm:p-4 space-y-2.5">
         <div className="flex flex-col md:flex-row md:items-center gap-2">
           <form onSubmit={handleBarcodeSubmit} className="flex-1 min-w-0 flex items-center gap-2">
             <div className="relative flex-1 min-w-0">
@@ -444,9 +444,9 @@ export const PosView: React.FC = () => {
       </div>
 
       {/* Split Screen */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
         <section
-          className={`lg:col-span-7 space-y-3 min-w-0 ${
+          className={`lg:col-span-7 space-y-3.5 min-w-0 ${
             mobilePane === 'products' ? 'block' : 'hidden lg:block'
           }`}
         >
@@ -505,7 +505,7 @@ export const PosView: React.FC = () => {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                 {pagedProducts.map((product) => {
                   const out = product.stock <= 0;
                   const low = product.stock > 0 && product.stock <= product.minStock;
@@ -521,7 +521,7 @@ export const PosView: React.FC = () => {
                   return (
                     <div
                       key={product.id}
-                      className={`rounded-xl border bg-white dark:bg-neutral-900 p-3 flex flex-col justify-between gap-2 transition-colors ${
+                      className={`rounded-xl border bg-white dark:bg-neutral-900 p-3.5 flex flex-col justify-between gap-2.5 transition-colors ${
                         out
                           ? 'border-neutral-200 dark:border-neutral-800 opacity-65'
                           : 'border-neutral-200 dark:border-neutral-800 hover:border-violet-500'
@@ -598,7 +598,7 @@ export const PosView: React.FC = () => {
 
         {/* Right: Active Cart with Sticky Viewport Fit */}
         <aside
-          className={`lg:col-span-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 flex-col gap-3 lg:sticky lg:top-[4.25rem] lg:max-h-[calc(100vh-5.25rem)] ${
+          className={`lg:col-span-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 sm:p-5 flex-col gap-3.5 lg:sticky lg:top-[4.25rem] lg:max-h-[calc(100vh-5.5rem)] ${
             mobilePane === 'ticket' ? 'flex' : 'hidden lg:flex'
           }`}
         >
@@ -765,7 +765,7 @@ export const PosView: React.FC = () => {
                 setAmountReceived(String(cartSummary.total));
                 setShowCheckoutModal(true);
               }}
-              className="w-full rounded-xl bg-violet-600 hover:bg-violet-700 active:bg-violet-800 disabled:bg-neutral-200 dark:disabled:bg-neutral-800 disabled:text-neutral-500 disabled:cursor-not-allowed py-2.5 text-sm font-bold text-white cursor-pointer transition-colors shadow-xs"
+              className="w-full rounded-xl bg-violet-600 hover:bg-violet-700 active:bg-violet-800 disabled:bg-neutral-200 dark:disabled:bg-neutral-800 disabled:text-neutral-500 disabled:cursor-not-allowed py-3 text-sm font-bold text-white cursor-pointer transition-colors shadow-xs"
             >
               Cobrar (F4)
             </button>

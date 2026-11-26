@@ -350,7 +350,7 @@ export const InventoryView: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 flex flex-col md:flex-row gap-2.5">
+      <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3.5 flex flex-col md:flex-row gap-3">
         <div className="relative flex-1">
           <Search className="h-4 w-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -366,7 +366,7 @@ export const InventoryView: React.FC = () => {
                 ? 'Buscar por nombre, SKU o código de barras...'
                 : 'Filtrar Kárdex por producto, SKU o referencia...'
             }
-            className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 pl-9 pr-3 py-1.5 text-sm focus:border-violet-600 focus:outline-none"
+            className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 pl-9 pr-3 py-2 text-sm focus:border-violet-600 focus:outline-none"
           />
         </div>
 
@@ -419,13 +419,13 @@ export const InventoryView: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="space-y-2.5">
+          <div className="space-y-3.5">
             <div className={`hidden lg:block ${TABLE_CONTAINER_CLASS}`}>
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className={TABLE_HEAD_ROW_CLASS}>
-                    <th className="py-2 px-3">SKU</th>
-                    <th className="py-2 px-3">
+                    <th className="py-2.5 px-3">SKU</th>
+                    <th className="py-2.5 px-3">
                       <button
                         type="button"
                         onClick={() => toggleSort('name')}
@@ -435,10 +435,10 @@ export const InventoryView: React.FC = () => {
                         <ArrowUpDown className="h-3 w-3" />
                       </button>
                     </th>
-                    <th className="py-2 px-3">Categoría</th>
-                    <th className="py-2 px-3">Ubicación</th>
-                    <th className="py-2 px-3">Estado</th>
-                    <th className="py-2 px-3 text-right">
+                    <th className="py-2.5 px-3">Categoría</th>
+                    <th className="py-2.5 px-3">Ubicación</th>
+                    <th className="py-2.5 px-3">Estado</th>
+                    <th className="py-2.5 px-3 text-right">
                       <button
                         type="button"
                         onClick={() => toggleSort('salePrice')}
@@ -448,7 +448,7 @@ export const InventoryView: React.FC = () => {
                         <ArrowUpDown className="h-3 w-3" />
                       </button>
                     </th>
-                    <th className="py-2 px-3 text-right">
+                    <th className="py-2.5 px-3 text-right">
                       <button
                         type="button"
                         onClick={() => toggleSort('stock')}
@@ -458,7 +458,7 @@ export const InventoryView: React.FC = () => {
                         <ArrowUpDown className="h-3 w-3" />
                       </button>
                     </th>
-                    <th className="py-2 px-3 text-right">Acciones</th>
+                    <th className="py-2.5 px-3 text-right">Acciones</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800 text-xs">
@@ -472,22 +472,22 @@ export const InventoryView: React.FC = () => {
                           !prod.active ? 'opacity-60' : ''
                         }`}
                       >
-                        <td className="py-1.5 px-3 font-mono whitespace-nowrap">
+                        <td className="py-2 px-3 font-mono whitespace-nowrap">
                           <span className="font-bold text-violet-700 dark:text-violet-300">
                             {prod.sku}
                           </span>
                         </td>
-                        <td className="py-1.5 px-3 max-w-[210px]">
+                        <td className="py-2 px-3 max-w-[210px]">
                           <p className="font-semibold text-neutral-950 dark:text-white truncate">
                             {prod.name}
                           </p>
                           <p className="font-mono text-[10px] text-neutral-500">{prod.barcode}</p>
                         </td>
-                        <td className="py-1.5 px-3 whitespace-nowrap">
+                        <td className="py-2 px-3 whitespace-nowrap">
                           <CategoryPill category={prod.category} />
                         </td>
                         <td
-                          className="py-1.5 px-3 whitespace-nowrap"
+                          className="py-2 px-3 whitespace-nowrap"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <LocationPill
@@ -495,11 +495,11 @@ export const InventoryView: React.FC = () => {
                             onClick={() => arduinoLocateProduct(prod)}
                           />
                         </td>
-                        <td className="py-1.5 px-3 whitespace-nowrap">
+                        <td className="py-2 px-3 whitespace-nowrap">
                           <StatusPill active={prod.active} />
                         </td>
                         <td
-                          className="py-1.5 px-3 text-right font-mono font-bold tabular-nums whitespace-nowrap"
+                          className="py-2 px-3 text-right font-mono font-bold tabular-nums whitespace-nowrap"
                           onClick={(e) => e.stopPropagation()}
                         >
                           {editingPriceId === prod.id ? (
@@ -533,11 +533,11 @@ export const InventoryView: React.FC = () => {
                             </button>
                           )}
                         </td>
-                        <td className="py-1.5 px-3 text-right whitespace-nowrap">
+                        <td className="py-2 px-3 text-right whitespace-nowrap">
                           <StockSemaphorePill stock={prod.stock} minStock={prod.minStock} />
                         </td>
                         <td
-                          className="py-1.5 px-3 text-right whitespace-nowrap"
+                          className="py-2 px-3 text-right whitespace-nowrap"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <div className="inline-flex items-center gap-1">
@@ -595,14 +595,14 @@ export const InventoryView: React.FC = () => {
             </div>
 
             {/* Tablet & Mobile Cards (Essentials Only, Tap for DetailDrawer) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
               {pagedProducts.map((prod) => {
                 const coord = `${prod.location.aisle}-${prod.location.shelf}-${prod.location.level}`;
                 return (
                   <div
                     key={prod.id}
                     onClick={() => setDetailProduct(prod)}
-                    className={`rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3 space-y-2 cursor-pointer transition-colors ${
+                    className={`rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3.5 space-y-2.5 cursor-pointer transition-colors ${
                       !prod.active ? 'opacity-65' : ''
                     }`}
                   >
@@ -638,17 +638,17 @@ export const InventoryView: React.FC = () => {
         )
       ) : (
         /* TAB 2: KARDEX (7 rows/page) */
-        <div className="space-y-2.5">
+        <div className="space-y-3.5">
           <div className={`hidden lg:block ${TABLE_CONTAINER_CLASS}`}>
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className={TABLE_HEAD_ROW_CLASS}>
-                  <th className="py-2 px-3">Fecha / Hora</th>
-                  <th className="py-2 px-3">Producto</th>
-                  <th className="py-2 px-3">Movimiento</th>
-                  <th className="py-2 px-3 text-right">Cantidad</th>
-                  <th className="py-2 px-3 text-right">Saldo Ant. → Nuevo</th>
-                  <th className="py-2 px-3">Referencia / Responsable</th>
+                  <th className="py-2.5 px-3">Fecha / Hora</th>
+                  <th className="py-2.5 px-3">Producto</th>
+                  <th className="py-2.5 px-3">Movimiento</th>
+                  <th className="py-2.5 px-3 text-right">Cantidad</th>
+                  <th className="py-2.5 px-3 text-right">Saldo Ant. → Nuevo</th>
+                  <th className="py-2.5 px-3">Referencia / Responsable</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800 text-xs">
@@ -660,10 +660,10 @@ export const InventoryView: React.FC = () => {
                       onClick={() => setDetailKardexEntry(k)}
                       className={`${TABLE_BODY_ROW_CLASS} cursor-pointer`}
                     >
-                      <td className="py-2 px-3 font-mono tabular-nums whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-mono tabular-nums whitespace-nowrap">
                         {formatDateTime(k.timestamp)}
                       </td>
-                      <td className="py-2 px-3">
+                      <td className="py-2.5 px-3">
                         <p className="font-semibold text-neutral-950 dark:text-white truncate max-w-[200px]">
                           {k.productName}
                         </p>
@@ -671,7 +671,7 @@ export const InventoryView: React.FC = () => {
                           {k.sku}
                         </p>
                       </td>
-                      <td className="py-2 px-3 whitespace-nowrap">
+                      <td className="py-2.5 px-3 whitespace-nowrap">
                         <span
                           className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${
                             incoming
@@ -688,7 +688,7 @@ export const InventoryView: React.FC = () => {
                         </span>
                       </td>
                       <td
-                        className={`py-2 px-3 text-right font-mono font-bold tabular-nums ${
+                        className={`py-2.5 px-3 text-right font-mono font-bold tabular-nums ${
                           incoming
                             ? 'text-emerald-600 dark:text-emerald-400'
                             : 'text-rose-600 dark:text-rose-400'
@@ -696,10 +696,10 @@ export const InventoryView: React.FC = () => {
                       >
                         {incoming ? `+${k.quantity}` : k.quantity}
                       </td>
-                      <td className="py-2 px-3 text-right font-mono tabular-nums">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums">
                         {k.previousStock} → <strong>{k.newStock}</strong>
                       </td>
-                      <td className="py-2 px-3">
+                      <td className="py-2.5 px-3">
                         <p className="font-mono font-semibold text-[11px]">{k.reference}</p>
                         <p className="text-[11px] text-neutral-500 truncate max-w-[220px]">
                           {k.userName} · {k.note}
@@ -713,14 +713,14 @@ export const InventoryView: React.FC = () => {
           </div>
 
           {/* Tablet & Mobile Cards for Kardex */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
             {pagedKardex.map((k) => {
               const incoming = k.quantity > 0;
               return (
                 <div
                   key={k.id}
                   onClick={() => setDetailKardexEntry(k)}
-                  className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3 space-y-2 cursor-pointer transition-colors"
+                  className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3.5 space-y-2.5 cursor-pointer transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span

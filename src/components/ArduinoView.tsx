@@ -188,9 +188,9 @@ export const ArduinoView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-4">
       {/* Compact Single-Line Hardware Controller Bar on Desktop, Clean Wrap on Mobile/Tablet */}
-      <div className="rounded-xl border border-violet-200/80 dark:border-violet-900/50 bg-white dark:bg-neutral-900 px-3.5 py-2.5 flex flex-col xl:flex-row xl:flex-nowrap xl:items-center justify-between gap-2.5 xl:overflow-x-auto">
+      <div className="rounded-xl border border-violet-200/80 dark:border-violet-900/50 bg-white dark:bg-neutral-900 px-4 py-3 flex flex-col xl:flex-row xl:flex-nowrap xl:items-center justify-between gap-2.5 xl:overflow-x-auto">
         <div className="flex items-center gap-2.5 shrink-0">
           <div className="h-9 w-9 rounded-lg bg-violet-50 dark:bg-violet-950/40 flex items-center justify-center shrink-0">
             <IllusArduino className="h-6 w-6" />
@@ -291,7 +291,7 @@ export const ArduinoView: React.FC = () => {
 
       {/* Enriched Active Picking Banner */}
       {activeProduct && (
-        <div className="rounded-xl border border-violet-500 bg-gradient-to-r from-violet-50 via-purple-50/70 to-white dark:from-violet-950/40 dark:via-purple-950/25 dark:to-neutral-900 p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="rounded-xl border border-violet-500 bg-gradient-to-r from-violet-50 via-purple-50/70 to-white dark:from-violet-950/40 dark:via-purple-950/25 dark:to-neutral-900 p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="h-9 w-9 rounded-lg bg-violet-600 text-white flex items-center justify-center shrink-0">
               <Lightbulb className="h-5 w-5" />
@@ -349,8 +349,8 @@ export const ArduinoView: React.FC = () => {
       )}
 
       {/* Split Layout: Left 7-Row Table / Right Realistic Interactive Shelf Map & UART Console */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <section className="lg:col-span-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3.5 space-y-2.5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+        <section className="lg:col-span-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 space-y-3">
           {/* Search + Quick Unassigned Filter */}
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
@@ -388,9 +388,9 @@ export const ArduinoView: React.FC = () => {
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className={TABLE_HEAD_ROW_CLASS}>
-                  <th className="py-2 px-3">Ubicación / Pin</th>
-                  <th className="py-2 px-3">Artículo</th>
-                  <th className="py-2 px-3 text-right">Acciones</th>
+                  <th className="py-2.5 px-3">Ubicación / Pin</th>
+                  <th className="py-2.5 px-3">Artículo</th>
+                  <th className="py-2.5 px-3 text-right">Acciones</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800">
@@ -411,7 +411,7 @@ export const ArduinoView: React.FC = () => {
                     const isLit = arduino.activeProductId === prod.id;
                     return (
                       <tr key={prod.id} className={TABLE_BODY_ROW_CLASS}>
-                        <td className="py-1.5 px-3 whitespace-nowrap">
+                        <td className="py-2 px-3 whitespace-nowrap">
                           {assigned ? (
                             <div className="flex items-center gap-1.5">
                               <LocationPill
@@ -432,7 +432,7 @@ export const ArduinoView: React.FC = () => {
                             </button>
                           )}
                         </td>
-                        <td className="py-1.5 px-3">
+                        <td className="py-2 px-3">
                           <p className="font-semibold text-neutral-950 dark:text-white truncate max-w-[185px]">
                             {prod.name}
                           </p>
@@ -440,7 +440,7 @@ export const ArduinoView: React.FC = () => {
                             {prod.sku} · Stock: {prod.stock}
                           </p>
                         </td>
-                        <td className="py-1.5 px-3 text-right whitespace-nowrap">
+                        <td className="py-2 px-3 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1">
                             <button
                               type="button"
@@ -474,7 +474,7 @@ export const ArduinoView: React.FC = () => {
           </div>
 
           {/* Tablet & Mobile Picking Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 lg:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
             {pagedProducts.length === 0 ? (
               <div className="sm:col-span-2 rounded-xl border border-neutral-200 dark:border-neutral-800 p-6 text-center text-xs text-neutral-500">
                 {onlyUnassigned
@@ -492,7 +492,7 @@ export const ArduinoView: React.FC = () => {
                   <div
                     key={prod.id}
                     onClick={() => setDetailProduct(prod)}
-                    className={`rounded-xl border p-3 space-y-2 cursor-pointer transition-colors ${
+                    className={`rounded-xl border p-3.5 space-y-2.5 cursor-pointer transition-colors ${
                       isLit
                         ? 'border-violet-600 bg-violet-50/70 dark:bg-violet-950/30'
                         : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400'
@@ -555,7 +555,7 @@ export const ArduinoView: React.FC = () => {
         </section>
 
         {/* Right: Realistic Interactive Shelf Map (Shelves side-by-side, Levels N3/N2/N1 stacked vertically) */}
-        <section className="lg:col-span-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3.5 space-y-3">
+        <section className="lg:col-span-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 space-y-3.5">
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-neutral-200 dark:border-neutral-800">
             <div className="inline-flex rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 p-0.5">
               <button
@@ -634,7 +634,7 @@ export const ArduinoView: React.FC = () => {
                                     ? `${coord}: ${cellProduct.name} (Stock ${cellProduct.stock})`
                                     : `${coord}: Espacio libre — clic para asignar producto`
                                 }
-                                className={`rounded-lg border px-1.5 py-2 text-center transition-all ${
+                                className={`rounded-lg border px-2 py-2.5 text-center transition-all ${
                                   isLit
                                     ? 'border-violet-700 bg-violet-600 text-white shadow-md scale-[1.02]'
                                     : cellProduct

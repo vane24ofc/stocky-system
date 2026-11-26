@@ -18,7 +18,7 @@ export const INITIAL_STORE_DATA: StockyStoreData = {
   accessibility: {
     theme: 'light',
     highContrast: false,
-    fontSize: 'standard',
+    fontSize: 'large',
     reduceMotion: false,
     inactivityMinutes: 15,
     inactivityEnabled: true,

@@ -133,7 +133,7 @@ function applyAccessibilityClasses(cfg: AccessibilityConfig) {
   const root = document.documentElement;
   root.classList.toggle('dark', cfg.theme === 'dark');
   root.classList.toggle('high-contrast', cfg.highContrast);
-  root.classList.toggle('text-scale-large', cfg.fontSize === 'large');
+  root.classList.add('text-scale-large');
   root.classList.toggle('reduce-motion', cfg.reduceMotion);
 }
 
@@ -149,6 +149,7 @@ function loadInitialStore(): StockyStoreData {
           accessibility: {
             ...INITIAL_STORE_DATA.accessibility,
             ...(parsed.accessibility || {}),
+            fontSize: 'large',
           },
           categories: parsed.categories?.length ? parsed.categories : INITIAL_CATEGORIES,
         };
@@ -205,10 +206,10 @@ export const StockyProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // Apply accessibility CSS classes to <html>
   useEffect(() => {
     const root = document.documentElement;
-    const { theme, highContrast, fontSize, reduceMotion } = store.accessibility;
+    const { theme, highContrast, reduceMotion } = store.accessibility;
     root.classList.toggle('dark', theme === 'dark');
     root.classList.toggle('high-contrast', highContrast);
-    root.classList.toggle('text-scale-large', fontSize === 'large');
+    root.classList.add('text-scale-large');
     root.classList.toggle('reduce-motion', reduceMotion);
   }, [store.accessibility]);
 

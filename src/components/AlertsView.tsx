@@ -90,21 +90,21 @@ export const AlertsView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Traffic Light Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-4">
         <button
           type="button"
           onClick={() => {
             setLevelFilter('all');
             setPage(1);
           }}
-          className={`text-left rounded-xl border p-3.5 transition-colors ${
+          className={`text-left rounded-xl border p-4 transition-colors ${
             levelFilter === 'all'
               ? 'border-violet-600 bg-violet-50/70 dark:bg-violet-950/30'
               : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900'
           }`}
         >
           <p className="text-xs font-semibold text-neutral-500">Todas las referencias</p>
-          <p className="mt-1 font-display text-2xl font-bold tabular-nums">{classified.length}</p>
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums">{classified.length}</p>
         </button>
 
         <button
@@ -113,7 +113,7 @@ export const AlertsView: React.FC = () => {
             setLevelFilter('critical');
             setPage(1);
           }}
-          className={`text-left rounded-xl border p-3.5 transition-colors ${
+          className={`text-left rounded-xl border p-4 transition-colors ${
             levelFilter === 'critical'
               ? 'border-red-600 bg-red-50/80 dark:bg-red-950/30'
               : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900'
@@ -125,7 +125,7 @@ export const AlertsView: React.FC = () => {
             </span>
             <XCircle className="h-4 w-4 text-red-600" />
           </div>
-          <p className="mt-1 font-display text-2xl font-bold tabular-nums text-red-700 dark:text-red-400">
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-red-700 dark:text-red-400">
             {counts.critical}
           </p>
         </button>
@@ -136,7 +136,7 @@ export const AlertsView: React.FC = () => {
             setLevelFilter('warning');
             setPage(1);
           }}
-          className={`text-left rounded-xl border p-3.5 transition-colors ${
+          className={`text-left rounded-xl border p-4 transition-colors ${
             levelFilter === 'warning'
               ? 'border-amber-500 bg-amber-50/80 dark:bg-amber-950/30'
               : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900'
@@ -148,7 +148,7 @@ export const AlertsView: React.FC = () => {
             </span>
             <AlertTriangle className="h-4 w-4 text-amber-600" />
           </div>
-          <p className="mt-1 font-display text-2xl font-bold tabular-nums text-amber-700 dark:text-amber-400">
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-amber-700 dark:text-amber-400">
             {counts.warning}
           </p>
         </button>
@@ -159,7 +159,7 @@ export const AlertsView: React.FC = () => {
             setLevelFilter('optimal');
             setPage(1);
           }}
-          className={`text-left rounded-xl border p-3.5 transition-colors ${
+          className={`text-left rounded-xl border p-4 transition-colors ${
             levelFilter === 'optimal'
               ? 'border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/30'
               : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900'
@@ -171,7 +171,7 @@ export const AlertsView: React.FC = () => {
             </span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
-          <p className="mt-1 font-display text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
             {counts.optimal}
           </p>
         </button>
@@ -188,7 +188,7 @@ export const AlertsView: React.FC = () => {
             setPage(1);
           }}
           placeholder="Buscar por nombre o SKU..."
-          className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-1.5 text-sm focus:border-violet-600 focus:outline-none"
+          className="w-full rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 pl-9 pr-3 py-2 text-sm focus:border-violet-600 focus:outline-none"
         />
       </div>
 
@@ -197,12 +197,12 @@ export const AlertsView: React.FC = () => {
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className={TABLE_HEAD_ROW_CLASS}>
-              <th className="py-2 px-3">SKU</th>
-              <th className="py-2 px-3">Producto</th>
-              <th className="py-2 px-3">Categoría</th>
-              <th className="py-2 px-3">Ubicación</th>
-              <th className="py-2 px-3 text-right">Semáforo Stock</th>
-              <th className="py-2 px-3 text-right">Acciones</th>
+              <th className="py-2.5 px-3">SKU</th>
+              <th className="py-2.5 px-3">Producto</th>
+              <th className="py-2.5 px-3">Categoría</th>
+              <th className="py-2.5 px-3">Ubicación</th>
+              <th className="py-2.5 px-3 text-right">Semáforo Stock</th>
+              <th className="py-2.5 px-3 text-right">Acciones</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800">
@@ -216,23 +216,23 @@ export const AlertsView: React.FC = () => {
                   onClick={() => setDetailProduct(product)}
                   className={`${TABLE_BODY_ROW_CLASS} cursor-pointer`}
                 >
-                  <td className="py-1.5 px-3 font-mono font-bold text-violet-700 dark:text-violet-300 whitespace-nowrap">
+                  <td className="py-2 px-3 font-mono font-bold text-violet-700 dark:text-violet-300 whitespace-nowrap">
                     {product.sku}
                   </td>
-                  <td className="py-1.5 px-3 font-semibold text-neutral-950 dark:text-white max-w-[220px] truncate">
+                  <td className="py-2 px-3 font-semibold text-neutral-950 dark:text-white max-w-[220px] truncate">
                     {product.name}
                   </td>
-                  <td className="py-1.5 px-3 whitespace-nowrap">
+                  <td className="py-2 px-3 whitespace-nowrap">
                     <CategoryPill category={product.category} />
                   </td>
-                  <td className="py-1.5 px-3 whitespace-nowrap">
+                  <td className="py-2 px-3 whitespace-nowrap">
                     <LocationPill coord={coord} onClick={() => arduinoLocateProduct(product)} />
                   </td>
-                  <td className="py-1.5 px-3 text-right whitespace-nowrap">
+                  <td className="py-2 px-3 text-right whitespace-nowrap">
                     <StockSemaphorePill stock={product.stock} minStock={product.minStock} />
                   </td>
                   <td
-                    className="py-1.5 px-3 text-right whitespace-nowrap"
+                    className="py-2 px-3 text-right whitespace-nowrap"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="inline-flex items-center gap-1.5">
@@ -278,7 +278,7 @@ export const AlertsView: React.FC = () => {
       </div>
 
       {/* Tablet & Mobile Alert Cards (Essentials Only, Tap for DetailDrawer) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
         {pagedItems.map(({ product }) => {
           const coord = `${product.location.aisle}-${product.location.shelf}-${product.location.level}`;
           const suggestedOrder = Math.max(10, product.minStock * 2 - product.stock);
@@ -286,7 +286,7 @@ export const AlertsView: React.FC = () => {
             <div
               key={product.id}
               onClick={() => setDetailProduct(product)}
-              className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3 space-y-2 cursor-pointer transition-colors"
+              className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3.5 space-y-2.5 cursor-pointer transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-bold text-violet-700 dark:text-violet-300 truncate">

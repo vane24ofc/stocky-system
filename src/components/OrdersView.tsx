@@ -174,17 +174,17 @@ export const OrdersView: React.FC = () => {
       </div>
 
       {tab === 'orders' ? (
-        <div className="space-y-2.5">
+        <div className="space-y-3.5">
           <div className={`hidden lg:block ${TABLE_CONTAINER_CLASS}`}>
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className={TABLE_HEAD_ROW_CLASS}>
-                  <th className="py-2 px-3">Orden</th>
-                  <th className="py-2 px-3">Proveedor</th>
-                  <th className="py-2 px-3">Estado</th>
-                  <th className="py-2 px-3">Fecha</th>
-                  <th className="py-2 px-3 text-right">Total</th>
-                  <th className="py-2 px-3 text-right">Acciones</th>
+                  <th className="py-2.5 px-3">Orden</th>
+                  <th className="py-2.5 px-3">Proveedor</th>
+                  <th className="py-2.5 px-3">Estado</th>
+                  <th className="py-2.5 px-3">Fecha</th>
+                  <th className="py-2.5 px-3 text-right">Total</th>
+                  <th className="py-2.5 px-3 text-right">Acciones</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800">
@@ -194,26 +194,26 @@ export const OrdersView: React.FC = () => {
                     onClick={() => setDetailOrder(order)}
                     className={`${TABLE_BODY_ROW_CLASS} cursor-pointer`}
                   >
-                    <td className="py-2 px-3 font-mono font-bold text-violet-700 dark:text-violet-300">
+                    <td className="py-2.5 px-3 font-mono font-bold text-violet-700 dark:text-violet-300">
                       {order.orderNumber}
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-2.5 px-3">
                       <p className="font-semibold text-neutral-950 dark:text-white">
                         {order.supplierName}
                       </p>
                       <p className="text-[10px] text-neutral-500">{order.items.length} ítems</p>
                     </td>
-                    <td className="py-2 px-3 whitespace-nowrap">
+                    <td className="py-2.5 px-3 whitespace-nowrap">
                       <OrderStatusPill status={order.status} />
                     </td>
-                    <td className="py-2 px-3 font-mono tabular-nums whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-mono tabular-nums whitespace-nowrap">
                       {formatDateTime(order.createdAt)}
                     </td>
-                    <td className="py-2 px-3 text-right font-mono font-bold tabular-nums">
+                    <td className="py-2.5 px-3 text-right font-mono font-bold tabular-nums">
                       {formatCOP(order.totalCost)}
                     </td>
                     <td
-                      className="py-2 px-3 text-right whitespace-nowrap"
+                      className="py-2.5 px-3 text-right whitespace-nowrap"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="inline-flex items-center gap-1.5">
@@ -272,12 +272,12 @@ export const OrdersView: React.FC = () => {
           </div>
 
           {/* Tablet & Mobile Order Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
             {pagedOrders.map((order) => (
               <div
                 key={order.id}
                 onClick={() => setDetailOrder(order)}
-                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3 space-y-2 cursor-pointer transition-colors"
+                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-violet-400 p-3.5 space-y-2.5 cursor-pointer transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold text-violet-700 dark:text-violet-300">
@@ -313,11 +313,11 @@ export const OrdersView: React.FC = () => {
           />
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
           {store.suppliers.map((sup) => (
             <div
               key={sup.id}
-              className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 space-y-2.5"
+              className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 space-y-3"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>

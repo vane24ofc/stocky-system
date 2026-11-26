@@ -112,9 +112,9 @@ export const DashboardView: React.FC = () => {
   const recentSales = store.sales.slice(0, 4);
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-3">
       {/* 1. Compact Horizontal Banner: Arduino / LED Status + Quick Actions */}
-      <div className="rounded-xl border border-violet-200/80 dark:border-violet-900/50 bg-white dark:bg-neutral-900 px-3.5 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <div className="rounded-xl border border-violet-200/80 dark:border-violet-900/50 bg-white dark:bg-neutral-900 px-4 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2.5 min-w-0">
           <div className="h-8 w-8 rounded-lg bg-violet-50 dark:bg-violet-950/40 flex items-center justify-center shrink-0">
             <IllusArduino className="h-5 w-5" />
@@ -206,8 +206,8 @@ export const DashboardView: React.FC = () => {
       </div>
 
       {/* 2. 4 Compact KPI Cards in One Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-2.5 sm:p-3 flex items-center gap-2.5 min-w-0">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-3.5">
+        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-2.5 sm:p-3 flex items-center gap-3 min-w-0">
           <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-violet-50 dark:bg-violet-950/40 flex items-center justify-center shrink-0">
             <IllusReports className="h-6 w-6" />
           </div>
@@ -224,7 +224,7 @@ export const DashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-2.5 sm:p-3 flex items-center gap-2.5 min-w-0">
+        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-2.5 sm:p-3 flex items-center gap-3 min-w-0">
           <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-violet-50 dark:bg-violet-950/40 flex items-center justify-center shrink-0">
             <IllusInventory className="h-6 w-6" />
           </div>
@@ -241,7 +241,7 @@ export const DashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-2.5 sm:p-3 flex items-center gap-2.5 min-w-0">
+        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-2.5 sm:p-3 flex items-center gap-3 min-w-0">
           <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center shrink-0">
             <IllusAlerts className="h-6 w-6" />
           </div>
@@ -270,7 +270,7 @@ export const DashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-2.5 sm:p-3 flex items-center gap-2.5 min-w-0">
+        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-2.5 sm:p-3 flex items-center gap-3 min-w-0">
           <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-violet-50 dark:bg-violet-950/40 flex items-center justify-center shrink-0">
             <IllusOrders className="h-6 w-6" />
           </div>
@@ -299,12 +299,12 @@ export const DashboardView: React.FC = () => {
       </div>
 
       {/* 3. Sales Chart (Barras / Línea) + Compact Stock Semaphore Snapshot */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
-        <div className="lg:col-span-7 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 min-w-0">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-3.5 items-stretch">
+        <div className="lg:col-span-7 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 lg:p-3.5 min-w-0">
           <SalesBarChart sales={store.sales} compact />
         </div>
 
-        <div className="lg:col-span-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 flex flex-col justify-between gap-2 min-w-0">
+        <div className="lg:col-span-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 lg:p-3.5 flex flex-col justify-between gap-2.5 min-w-0">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
               Semáforo Rápido de Existencias
@@ -371,7 +371,7 @@ export const DashboardView: React.FC = () => {
       </div>
 
       {/* 4. Bottom Tabbed Section (Tight Margins, Zero Overflow) */}
-      <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 space-y-2.5">
+      <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 lg:p-3.5 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-200 dark:border-neutral-800">
           <div className="inline-flex flex-wrap rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 p-0.5">
             <button
@@ -415,7 +415,7 @@ export const DashboardView: React.FC = () => {
         </div>
 
         {panelTab === 'charts' && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
             <div className="min-w-0">
               <InventoryDistributionChart products={store.products} compact />
             </div>
