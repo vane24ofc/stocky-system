@@ -1,0 +1,6 @@
+{
+  "name": "Stocky 1.0",
+  "description": "Sistema integral de punto de venta (POS), control de inventario Kárdex y localización física con hardware Arduino para pequeños y medianos comercios minoristas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

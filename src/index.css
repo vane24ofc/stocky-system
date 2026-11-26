@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+  }
+
+  html.text-scale-large {
+    font-size: 18px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, code, pre, kbd {
+    font-family: var(--font-mono);
+  }
+
+  /* Smooth gradual theme switching across surfaces, cards, tables, texts, and borders */
+  html,
+  body,
+  aside,
+  header,
+  main,
+  section,
+  nav,
+  div,
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td,
+  input,
+  select,
+  textarea,
+  p,
+  span,
+  h1,
+  h2,
+  h3,
+  h4,
+  label {
+    transition-property: color, background-color, border-color, outline-color, fill, stroke;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Unlayered accessibility overrides so they beat Tailwind v4 @layer utilities */
+
+/* High Contrast Mode — Light */
+html.high-contrast:not(.dark),
+html.high-contrast:not(.dark) body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.high-contrast:not(.dark) :is(.bg-neutral-50, .bg-neutral-100) {
+  background-color: #ffffff;
+}
+
+html.high-contrast:not(.dark) :is(.bg-white) {
+  background-color: #ffffff;
+}
+
+html.high-contrast:not(.dark) :is(.text-neutral-400, .text-neutral-500, .text-neutral-600, .text-neutral-700) {
+  color: #18181b;
+}
+
+html.high-contrast:not(.dark) :is(.text-violet-600, .text-violet-700) {
+  color: #4c1d95;
+}
+
+html.high-contrast:not(.dark) :is(
+  [class*="border-neutral"],
+  [class*="border-violet"],
+  [class*="border-purple"],
+  input,
+  select,
+  textarea,
+  table,
+  th,
+  td
+) {
+  border-color: #18181b;
+}
+
+html.high-contrast:not(.dark) .divide-y > :not(:first-child) {
+  border-color: #27272a;
+}
+
+html.high-contrast:not(.dark) :is(.bg-violet-600, .bg-violet-700) {
+  background-color: #4c1d95;
+  border-color: #2e1065;
+  color: #ffffff;
+}
+
+html.high-contrast:not(.dark) *:focus-visible {
+  outline: 3px solid #4c1d95;
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode — Dark */
+html.high-contrast.dark,
+html.high-contrast.dark body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html.high-contrast.dark :is(.dark\:bg-neutral-950) {
+  background-color: #000000;
+}
+
+html.high-contrast.dark :is(.dark\:bg-neutral-900, .dark\:bg-neutral-800) {
+  background-color: #09090b;
+}
+
+html.high-contrast.dark :is(
+  .text-neutral-400,
+  .text-neutral-500,
+  .dark\:text-neutral-300,
+  .dark\:text-neutral-400,
+  .dark\:text-neutral-500
+) {
+  color: #ffffff;
+}
+
+html.high-contrast.dark :is(.dark\:text-violet-300, .dark\:text-violet-400) {
+  color: #ede9fe;
+}
+
+html.high-contrast.dark :is(
+  [class*="border-neutral"],
+  [class*="border-violet"],
+  [class*="border-purple"],
+  input,
+  select,
+  textarea,
+  table,
+  th,
+  td
+) {
+  border-color: #f4f4f5;
+}
+
+html.high-contrast.dark .divide-y > :not(:first-child) {
+  border-color: #d4d4d8;
+}
+
+html.high-contrast.dark :is(.bg-violet-600, .bg-violet-700) {
+  background-color: #6d28d9;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+html.high-contrast.dark *:focus-visible {
+  outline: 3px solid #ddd6fe;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Mode — disables CSS animations, transitions & smooth scroll */
+html.reduce-motion,
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation: none !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+  transition-property: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #thermal-receipt-print,
+  #thermal-receipt-print * {
+    visibility: visible;
+  }
+  #thermal-receipt-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+  }
+}
